@@ -1,0 +1,25 @@
+name: AI Security Review
+on:
+  pull_request:
+    types: [opened, synchronize]
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gemini PR Reviewer
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          # Değişen Terraform dosyalarını bul
+          git fetch origin main
+          DIFF_FILES=$(git diff --name-only origin/main | grep '\.tf$' || true)
+          
+          if [ -z "$DIFF_FILES" ]; then
+            echo "İncelenecek Terraform dosyası bulunamadı."
+            exit 0
+          fi
+          
+          echo "Değişen dosyalar Gemini'ye güvenlik analizi için gönderiliyor..."
+          # Not: Bu aşamada Gemini API'sine bir Python betiği ile istek atıp, 
+          # "AI_RULES.md kuralları ihlal edildi mi?" diye sorarak PR'a otomatik yorum attırabilirsiniz.
