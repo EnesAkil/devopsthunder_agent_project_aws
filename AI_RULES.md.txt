@@ -1,0 +1,8 @@
+# DevopsThunder AWS Standartları
+- Altyapı Dili: Sadece Terraform.
+- Bölge (Region): eu-central-1 (Frankfurt).
+- İsimlendirme: Tüm kaynaklar 'dt-' ön ekiyle başlamalıdır.
+- Güvenlik: 
+    - IAM politikalarında wildcard (*) kullanımı kesinlikle yasaktır. Least-privilege uygulanacak.
+    - Security Group kurallarında 80/443 dışındaki portlarda 0.0.0.0/0 yasaktır.
+- Etiketleme (Tagging): Environment=Dev, Owner=DevopsThunder, ManagedBy=AI etiketleri zorunludur.
